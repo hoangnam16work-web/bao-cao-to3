@@ -1,31 +1,42 @@
 <!doctype html>
 <html lang="vi"><head><base target="_top"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tổ 3 - Báo cáo công việc</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1f2937;background:linear-gradient(180deg,#e0e7ff 0,#f3f5f9 260px) no-repeat,#f3f5f9}
-.wrap{max-width:880px;margin:20px auto;padding:0 16px 40px}
-.top{display:flex;align-items:center;gap:12px;margin:8px 0 18px;flex-wrap:wrap}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1f2937;background:linear-gradient(180deg,#e0e7ff 0,#f3f5f9 260px) no-repeat,#f3f5f9;overflow-x:hidden}
+.wrap{max-width:960px;margin:20px auto;padding:0 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
 .top b{font-size:17px;display:block}.top span{font-size:13px;color:#6b7280}
 .tabs{margin-left:auto;display:flex;gap:6px}
-.tabs button{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:#374151;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border:0;cursor:pointer}
+.tabs button{padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;color:#374151;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border:0;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:#2563eb;color:#fff}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px rgba(31,41,55,.06);padding:22px;margin-bottom:16px}
 .narrow{max-width:720px;margin-left:auto;margin-right:auto}
-h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 12px}.sub{color:#6b7280;font-size:14px;margin-bottom:16px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 12px}h2:first-child{margin-top:0}h3{font-size:14px;margin:16px 0 8px}
+.sub{color:#6b7280;font-size:14px;margin-bottom:16px}.muted{color:#9ca3af;font-weight:400;font-size:12px}
 label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;font-family:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;font-family:inherit;color:inherit}
 input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}
 textarea{min-height:84px;resize:vertical}
 button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;font-family:inherit}
+button:disabled{opacity:.6;cursor:wait}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:16px 0 4px;cursor:pointer}.chk input{width:auto}
-.fetch{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.fetch small{color:#6b7280;font-size:12px}
+.hide{display:none!important}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* --- bước thực hiện --- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.steps li{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;font-size:12px;color:#4b5563;display:flex;gap:8px;align-items:flex-start}
+.steps b{background:#2563eb;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+
+/* --- form --- */
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin:16px 0 4px;cursor:pointer}.chk input{width:20px;height:20px}
+.fetch{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.fetch small{color:#6b7280;font-size:12px}
 .item{padding:14px;margin:12px 0;border:1px solid #e5e7eb;border-radius:12px;background:#fafbff}
-.ihead{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ihead select{flex:1;font-weight:600}
+.ihead{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ihead select{flex:1;font-weight:600;min-width:0}
 .pill{background:#e0e7ff;color:#3730a3;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .clab{font-size:13px;font-weight:700;margin-bottom:6px}.clab.ok{color:#166534}.clab.warn{color:#92400e}
@@ -33,43 +44,124 @@ button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-size:15p
 .qrow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.qrow span{font-size:13px;color:#4b5563;font-weight:600}
 .qrow input{width:90px;font-weight:700;text-align:center}.qrow input.bad{border-color:#dc2626;background:#fef2f2}
 .wm{color:#b91c1c;font-size:12px;margin-top:4px;font-weight:600}
+.names{font-size:12px;color:#6b7280;margin-top:8px;line-height:1.7}
 .noterow{margin-top:10px}
 .ghost{background:#eef2ff;color:#3730a3}.del{background:#fee2e2;color:#991b1b;padding:9px 12px}
-.sumbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:12px 14px;background:#eef2ff;border-radius:10px;font-size:14px}
+.stick{margin-top:16px}
+.sumbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 14px;background:#eef2ff;border-radius:10px;font-size:14px}
 .sumbar b{font-size:18px;color:#3730a3}.sumbar .g b{color:#166534}.sumbar .a b{color:#92400e}
-.primary{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;width:100%;margin-top:16px;padding:13px;font-size:16px}
-.primary:disabled{opacity:.6;cursor:wait}
-.msg{padding:12px;border-radius:8px;margin-top:14px;display:none;font-size:14px}
+.primary{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;width:100%;margin-top:10px;padding:13px;font-size:16px}
+.msg{padding:12px;border-radius:8px;margin-top:14px;display:none;font-size:14px;word-break:break-word}
 .okm{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}.info{background:#e0f2fe;color:#075985}
-.hide{display:none!important}
+
+/* --- thanh khoảng ngày --- */
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .bar button{background:#fff;border:1px solid #d1d5db;padding:8px 12px;font-size:13px;color:#374151}
 .bar button.on{background:#2563eb;color:#fff;border-color:#2563eb}
 .bar input{width:auto;padding:8px 10px;font-size:13px}
+.range{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#6b7280}
+
+/* --- thẻ số liệu, cảnh báo --- */
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .kpi div{border-radius:12px;padding:14px 16px;background:#f8fafc;border:1px solid #e5e7eb}
 .kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:12px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.kpi .k1 b{color:#3730a3}.kpi .k2 b{color:#166534}.kpi .k3 b{color:#92400e}.kpi .k4 b{color:#1d4ed8}
-.alert{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}.good{background:#dcfce7;color:#166534}
+.k1 b{color:#3730a3}.k2 b{color:#166534}.k3 b{color:#92400e}.k4 b{color:#1d4ed8}
+.alert{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}.alert.good{background:#dcfce7;color:#166534}.alert.bad{background:#fee2e2;color:#991b1b}
+
+/* --- bảng (tự thành thẻ trên điện thoại) --- */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:10px;border-bottom:1px solid #e5e7eb}
-td{padding:11px 10px;border-bottom:1px solid #eef0f3;vertical-align:middle}
+td{padding:11px 10px;border-bottom:1px solid #eef0f3;vertical-align:middle;word-break:break-word}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.m{cursor:pointer}tr.m:hover td{background:#f8fafc}tr.sumrow td{background:#eef2ff;font-weight:700;border-bottom:0}
-.tag{font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600}.t-ok{background:#dcfce7;color:#166534}.t-no{background:#fef3c7;color:#92400e}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600;display:inline-block}
+.tg-ok{background:#dcfce7;color:#166534}.tg-warn{background:#fef3c7;color:#92400e}.tg-bad{background:#fee2e2;color:#991b1b}.tg-info{background:#dbeafe;color:#1e40af}.tg-gray{background:#e5e7eb;color:#4b5563}
 .meter{height:8px;background:#eef0f3;border-radius:99px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed)}
 .detail td{background:#fafbff;padding:12px 16px}.dg{margin-bottom:10px}.dg b{font-size:13px}
 .chip{display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;border-radius:6px;font-size:12px;background:#dcfce7;color:#166534;font-family:ui-monospace,Menlo,monospace}
 .chip.p{background:#fef3c7;color:#92400e}.chip.f{background:#e5e7eb;color:#6b7280;text-decoration:line-through}
-.empty{color:#9ca3af;font-size:14px;padding:8px 0}.scroll{overflow-x:auto}
-@media(max-width:640px){.grid2,.cols{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.wrap{padding:0 10px 30px}}
+.empty{color:#9ca3af;font-size:14px;padding:8px 0}
+
+/* --- workflow từng đơn --- */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:14px}
+.flow .st{border-radius:12px;padding:12px 14px;background:#f8fafc;border:1px solid #e5e7eb}
+.flow .st b{display:block;font-size:26px;line-height:1.1}.flow .st span{font-size:12px;color:#6b7280;font-weight:600}
+.flow .ar{align-self:center;color:#9ca3af;font-size:20px}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.fchip{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:#374151;cursor:pointer}
+.fchip.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.fchip i{font-style:normal;margin-left:6px;opacity:.75}
+details.how{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#4b5563}
+details.how summary{cursor:pointer;font-weight:700;color:#1f2937}
+details.how ol{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.title b{display:block}.title small{color:#6b7280}
+
+/* --- quản trị --- */
+.subnav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.subnav button{background:#fff;border:1px solid #d1d5db;color:#374151;padding:9px 14px;font-size:14px;white-space:nowrap;flex:none}
+.subnav button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.mrow,.arow{display:grid;grid-template-columns:180px 1fr auto;gap:8px;margin-bottom:10px;align-items:start}
+.arow{grid-template-columns:1fr 200px auto;align-items:center}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cgrid label{margin:0 0 4px;font-size:12px;color:#4b5563}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;margin:0 0 14px}
+.pipe span{background:#eef2ff;color:#3730a3;border-radius:8px;padding:6px 10px;font-weight:600}.pipe i{color:#9ca3af;font-style:normal}
+.arf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.arf label{margin:0 0 4px;font-size:12px;color:#4b5563}
+.arf>div,.grid2>div,.cgrid>div{min-width:0}.arf input,.arf select,.grid2 input,.grid2 select,.cgrid input{min-width:0}
+.rowbtn{display:flex;gap:6px;flex-wrap:wrap}.rowbtn button{padding:7px 12px;font-size:13px}
+.btn-edit{background:#e0e7ff;color:#3730a3}.btn-del{background:#fee2e2;color:#991b1b}
+.btn-dark{background:#1f2937;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.mbox .acts{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+
+/* --- mobile --- */
+@media(max-width:720px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .wrap{margin:8px auto;padding:0 10px 24px}
+  .card{padding:16px;border-radius:12px}
+  .top{margin:4px 0 10px}.top b{font-size:15px}
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 16px rgba(0,0,0,.08);z-index:60}
+  .tabs button{flex:1;border-radius:10px;box-shadow:none;padding:11px 2px;font-size:12.5px;min-height:44px;background:#f3f4f6}
+  input,select,textarea{font-size:16px;min-height:44px}
+  textarea{min-height:90px}
+  button{min-height:44px}
+  .grid2,.cols{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .kpi{grid-template-columns:1fr 1fr}.kpi b{font-size:26px}
+  .range{margin-left:0;width:100%}.range input{flex:1;min-width:0}
+  .bar button{flex:1 1 40%}
+  .fetch button{width:100%}
+  .stick{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:#fff;padding:10px 0 0;margin-top:12px;border-top:1px solid #e5e7eb;z-index:5}
+  .stick .primary{margin-top:8px}
+  .flow{grid-template-columns:1fr 1fr}.flow .ar{display:none}
+  .mrow,.arow{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr 1fr}.arf{grid-template-columns:1fr 1fr}
+  .rt td.emp{display:none}
+  .modal{padding:0;align-items:flex-end}.mbox{max-width:none;max-height:100vh;height:100%;border-radius:0}
+  .mbox .acts{position:sticky;bottom:0;background:#fff;padding:10px 0;margin:12px 0 0}.mbox .acts button{flex:1}
+  /* bảng thành thẻ */
+  table.rt,table.rt tbody{display:block}
+  .rt tr{display:block;border:1px solid #e5e7eb;border-radius:10px;margin:0 0 10px;padding:6px 12px;background:#fff}
+  .rt tr.h{display:none}
+  .rt td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:0;padding:6px 0;text-align:right}
+  .rt td::before{content:attr(data-label);color:#6b7280;font-size:12px;font-weight:600;text-align:left;flex:none;padding-top:2px}
+  .rt td.full{display:block;text-align:left}.rt td.full::before{display:block;margin-bottom:4px}
+  .rt td.nol::before{display:none}
+  .rt tr.sumrow{background:#eef2ff}.rt tr.sumrow td{background:transparent}
+  .rt tr.detail{margin-top:-8px;border-top:0;border-radius:0 0 10px 10px}
+  .rt tr.detail td{display:block;text-align:left;padding:6px 0}.rt tr.detail td::before{display:none}
+  .rt .meter{min-width:0;width:120px}
+}
+@media(max-width:380px){.steps{grid-template-columns:1fr}.kpi b{font-size:22px}.tabs button{font-size:11.5px}}
 </style></head><body><div class="wrap">
 <div class="top"><div class="logo">T3</div><div><b id="team">Báo cáo</b><span>Báo cáo công việc hằng ngày</span></div>
-<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Báo cáo</button><button id="t2" onclick="tab(2)">Tổng hợp</button></div></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Báo cáo</button><button id="t3" onclick="tab(3)">Theo dõi đơn</button><button id="t2" onclick="tab(2)">Tổng hợp</button><button id="t4" onclick="tab(4)">Quản trị</button></div></div>
 
+<!-- ===== 1. BÁO CÁO ===== -->
 <div class="card narrow" id="p1">
 <h1>Báo cáo công việc cuối ngày</h1>
-<div class="sub">Chọn tên và ngày, bấm "Lấy đơn từ sheet order" để điền sẵn, rồi kiểm tra và gửi.</div>
+<ul class="steps"><li><b>1</b>Chọn tên và ngày</li><li><b>2</b>Lấy đơn từ sheet order</li><li><b>3</b>Kiểm tra, ghi chú đơn chưa xuất</li><li><b>4</b>Gửi báo cáo</li></ul>
 <div class="grid2">
   <div><label style="margin-top:0">Ngày</label><input type="date" id="day"></div>
   <div><label style="margin-top:0">Tên</label><select id="name"><option value="">-- Chọn tên --</option></select></div>
@@ -78,39 +170,103 @@ tr.m{cursor:pointer}tr.m:hover td{background:#f8fafc}tr.sumrow td{background:#ee
   <small>Điền sẵn game, mã đơn (STT) và trạng thái. Bạn vẫn sửa được trước khi gửi.</small></div>
 <div id="fmsg" class="msg"></div>
 <label class="chk"><input type="checkbox" id="zero" onchange="toggleZero()"> Hôm nay tôi không có đơn nào</label>
-
-<div id="work"><div id="rows"></div>
-  <button type="button" class="ghost" onclick="addRow()">+ Thêm game</button></div>
+<div id="work"><div id="rows"></div><button type="button" class="ghost" onclick="addRow()">+ Thêm game</button></div>
 <div id="zerobox" class="hide"><label>Lý do không có đơn</label>
   <textarea id="reason" placeholder="VD: Chờ asset từ khách, nghỉ phép, ..."></textarea></div>
-
-<div class="sumbar" id="sumbar">
-  <div>Tổng: <b id="tot">0</b> đơn</div><div class="g">Đã xuất: <b id="te">0</b></div><div class="a">Chưa xuất: <b id="tp">0</b></div>
+<div class="stick">
+  <div class="sumbar" id="sumbar"><div>Tổng: <b id="tot">0</b> đơn</div><div class="g">Đã xuất: <b id="te">0</b></div><div class="a">Chưa xuất: <b id="tp">0</b></div></div>
+  <button class="primary" id="send" onclick="send()">Gửi báo cáo</button>
+  <div id="msg" class="msg"></div>
 </div>
-<button class="primary" id="send" onclick="send()">Gửi báo cáo</button>
-<div id="msg" class="msg"></div>
 </div>
 
-<div class="hide" id="p2"><div class="card">
-  <div class="bar">
+<!-- thanh khoảng ngày dùng chung cho Theo dõi đơn và Tổng hợp -->
+<div class="card hide" id="rangebar" style="padding:14px 16px">
+  <div class="bar" style="margin:0">
     <button id="q0" onclick="quick(0)">Hôm nay</button><button id="q1" onclick="quick(1)">Hôm qua</button>
     <button id="q2" onclick="quick(2)">7 ngày</button><button id="q3" onclick="quick(3)">Tháng này</button>
-    <button onclick="loadSummary(true)">Làm mới</button><span id="upd" style="font-size:12px;color:#9ca3af"></span>
-    <span style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#6b7280">Từ
-      <input type="date" id="from" onchange="loadSummary(true)"> đến <input type="date" id="to" onchange="loadSummary(true)"></span>
+    <button onclick="loadActive(true)">Làm mới</button><span id="upd" class="muted"></span>
+    <span class="range">Từ <input type="date" id="from" onchange="loadActive(true)"> đến <input type="date" id="to" onchange="loadActive(true)"></span>
   </div>
-  <div id="sum"><div class="empty">Đang tải...</div></div>
-</div></div>
 </div>
+
+<!-- ===== 3. THEO DÕI ĐƠN ===== -->
+<div class="hide" id="p3"><div class="card"><div id="trk"><div class="empty">Đang tải...</div></div></div></div>
+
+<!-- ===== 2. TỔNG HỢP ===== -->
+<div class="hide" id="p2"><div class="card"><div id="sum"><div class="empty">Đang tải...</div></div></div></div>
+
+<!-- ===== 4. QUẢN TRỊ ===== -->
+<div class="hide" id="p4">
+  <div class="card narrow" id="admLoginBox"><h1>Quản trị</h1><div class="sub">Dành cho tổ trưởng. Nhập mã quản trị để sửa, xoá báo cáo và cấu hình hệ thống.</div>
+    <input type="password" id="admCode" placeholder="Mã quản trị" autocomplete="off" onkeydown="if(event.key==='Enter')admLogin()">
+    <button class="primary" onclick="admLogin()">Vào</button><div id="admMsg" class="msg"></div></div>
+  <div class="hide" id="admPanel">
+    <div class="subnav">
+      <button id="ab-rep" onclick="admSec('rep')">Báo cáo đã gửi</button><button id="ab-mem" onclick="admSec('mem')">Thành viên và game</button>
+      <button id="ab-src" onclick="admSec('src')">Kết nối sheet order</button><button id="ab-log" onclick="admSec('log')">Nhật ký</button>
+      <button id="ab-code" onclick="admSec('code')">Mã quản trị</button><button onclick="admLogout()" style="background:#fee2e2;color:#991b1b;border-color:#fecaca">Đăng xuất</button>
+    </div>
+    <div id="admToast" class="msg"></div>
+
+    <div class="card" id="as-rep"><h2>Báo cáo đã gửi <span class="muted">(sửa hoặc xoá, mọi thay đổi được ghi vào Nhật ký)</span></h2>
+      <div class="arf"><div><label>Từ ngày</label><input type="date" id="ar-from"></div><div><label>Đến ngày</label><input type="date" id="ar-to"></div>
+        <div><label>Người làm</label><select id="ar-name"><option value="">Tất cả</option></select></div>
+        <div style="align-self:end"><button class="btn-dark" style="width:100%" onclick="admLoadReports()">Tải</button></div></div>
+      <div id="ar-list"><div class="empty">Chọn khoảng ngày rồi bấm Tải.</div></div></div>
+
+    <div class="card hide" id="as-mem"><h2>Thành viên và game</h2>
+      <div class="sub">Tên thành viên phải trùng với cột "Người làm" trong sheet order (hoặc khai báo bí danh ở mục Kết nối). Đổi tên một người sẽ không đổi tên trong các báo cáo cũ.</div>
+      <div id="mem-list"></div>
+      <div class="rowbtn"><button class="ghost" onclick="addMember()">+ Thêm thành viên</button><button class="btn-dark" onclick="saveMembers()">Lưu</button></div></div>
+
+    <div class="card hide" id="as-src"><h2>Kết nối sheet order</h2>
+      <div class="pipe"><span>Sheet order (nguồn, chỉ đọc)</span><i>→</i><span>Nhân sự lấy đơn và báo cáo</span><i>→</i><span>Sheet "Báo cáo"</span><i>→</i><span>Theo dõi đơn và Tổng hợp</span></div>
+      <label style="margin-top:0">Liên kết Google Sheet order</label><input id="src-url" placeholder="https://docs.google.com/spreadsheets/d/...">
+      <div class="grid2"><div><label>Tiêu đề cột Trạng thái</label><input id="src-head"></div>
+        <div><label>Ngày bắt đầu đối chiếu <span class="muted">(đơn trước ngày này không báo động)</span></label><input type="date" id="src-start"></div></div>
+      <h3>Cột trong sheet order <span class="muted">(chữ cái cột, ví dụ A, B, AA)</span></h3><div class="cgrid" id="src-cols"></div>
+      <h3>Bí danh tên người làm <span class="muted">(tên viết khác trong sheet order, ví dụ "Duy" thành "Duy Anh")</span></h3><div id="src-alias"></div>
+      <div class="rowbtn" style="margin-bottom:8px"><button class="ghost" onclick="addAlias('', '')">+ Thêm bí danh</button></div>
+      <div class="rowbtn"><button class="btn-dark" onclick="saveSource()">Lưu và kiểm tra</button><button class="ghost" onclick="admDiagnose()">Chỉ kiểm tra kết nối</button><button class="ghost" onclick="admClear()">Làm mới dữ liệu</button></div>
+      <div id="diag" style="margin-top:16px"></div></div>
+
+    <div class="card hide" id="as-log"><h2>Nhật ký thao tác quản trị</h2><div id="log-list"><div class="empty">Đang tải...</div></div></div>
+
+    <div class="card hide narrow" id="as-code"><h2>Đổi mã quản trị</h2>
+      <label>Mã mới (ít nhất 6 ký tự)</label><input type="password" id="nc1" autocomplete="new-password">
+      <label>Nhập lại mã mới</label><input type="password" id="nc2" autocomplete="new-password">
+      <button class="primary" onclick="admChangeCode()">Đổi mã</button></div>
+  </div>
+</div>
+</div>
+
+<!-- cửa sổ sửa báo cáo -->
+<div class="modal hide" id="modal"><div class="mbox">
+  <h2 style="margin-top:0">Sửa báo cáo</h2>
+  <div class="grid2"><div><label style="margin-top:0">Ngày</label><input type="date" id="ed-date"></div>
+    <div><label style="margin-top:0">Tên</label><select id="ed-name"></select></div></div>
+  <label>Game <span class="muted">(để trống nếu là dòng "không có đơn")</span></label><input id="ed-game" list="ed-games" autocomplete="off"><datalist id="ed-games"></datalist>
+  <label>Mã đơn đã xuất <span class="muted">(mỗi dòng 1 mã)</span></label><textarea id="ed-exp"></textarea>
+  <label>Mã đơn chưa xuất</label><textarea id="ed-pen"></textarea>
+  <label>Ghi chú <span class="muted">(bắt buộc nếu có đơn chưa xuất)</span></label><input id="ed-note">
+  <label>Lý do <span class="muted">(chỉ cho dòng không có đơn)</span></label><textarea id="ed-reason" style="min-height:60px"></textarea>
+  <div id="ed-msg" class="msg"></div>
+  <div class="acts"><button class="ghost" onclick="closeModal()">Huỷ</button><button class="btn-dark" id="ed-save" onclick="admSaveEdit()">Lưu thay đổi</button></div>
+</div></div>
+
 <script>
-let CONF, MEM = [], CURRENT = null;
+let CONF = null, CUR = 1, SUMCUR = null, TRK = null, TRKF = '', TRKP = '', ADM = '', ACFG = null, ADMROWS = {}, EDID = '';
+try { ADM = sessionStorage.getItem('t3adm') || ''; } catch (e) { ADM = ''; }
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const shift = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const fmt = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '-';
 const API_URL = 'https://script.google.com/macros/s/AKfycby3sRf8q5k6rJCgymXBq3SfQNIoV1DIjz4Oy2vNlIUnyTS_qwwyj-rjmLujgswzpvreIQ/exec';
+const POSTS = /^(submit|admin)/;
 async function api(fn, a) {
-  const r = fn === 'submit'
+  const r = POSTS.test(fn)
     ? await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: fn, args: a }) })
     : await fetch(API_URL + '?' + new URLSearchParams({ action: fn, args: JSON.stringify(a) }));
   const j = await r.json();
@@ -122,6 +278,7 @@ const run = (fn, ...a) => (typeof google !== 'undefined' && google.script && goo
   : api(fn, a);
 const show = (el, m, kind) => { el.style.display = 'block'; el.className = 'msg ' + kind; el.textContent = m; };
 const parse = s => s.split(/[\n\r,;]+/).map(x => x.trim()).filter(Boolean);
+const td = (label, html, cls) => '<td data-label="' + label + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>';
 
 async function init() {
   $('day').value = iso(new Date());
@@ -134,13 +291,19 @@ async function init() {
   }
   $('team').textContent = CONF.team;
   run('warm').catch(() => {});
-  Object.keys(CONF.members).forEach(n => $('name').add(new Option(n, n)));
-  const saved = localStorage.getItem('t3name');
-  if (saved && CONF.members[saved]) $('name').value = saved;
-  $('name').onchange = () => { localStorage.setItem('t3name', $('name').value); loadGames(); };
+  fillNames();
+  $('name').onchange = () => { try { localStorage.setItem('t3name', $('name').value); } catch (e) {} loadGames(); };
   addRow();
   loadGames();
-  setInterval(() => { if (!$('p2').classList.contains('hide') && !document.hidden) loadSummary(true, 0, true); }, 60000);
+  setInterval(() => { if ((CUR === 2 || CUR === 3) && !document.hidden) loadActive(true, 0, true); }, 60000);
+}
+function fillNames() {
+  const sel = $('name'), keep = sel.value;
+  sel.innerHTML = '<option value="">-- Chọn tên --</option>';
+  Object.keys(CONF.members).forEach(n => sel.add(new Option(n, n)));
+  let saved = ''; try { saved = localStorage.getItem('t3name') || ''; } catch (e) {}
+  const want = keep || saved;
+  if (want && CONF.members[want]) sel.value = want;
 }
 function refreshGames() {
   document.querySelectorAll('#rows .g').forEach(s => {
@@ -155,12 +318,17 @@ async function loadGames() {
   try { CONF.members[n] = await run('getMemberGames', n); refreshGames(); } catch (e) { /* giữ danh sách cơ bản */ }
 }
 function tab(n) {
-  $('p1').classList.toggle('hide', n !== 1); $('p2').classList.toggle('hide', n !== 2);
-  $('t1').className = n === 1 ? 'on' : ''; $('t2').className = n === 2 ? 'on' : '';
-  if (n === 2) { if (!$('from').value) quick(0); else loadSummary(true); }
+  CUR = n;
+  [1, 2, 3, 4].forEach(i => { $('p' + i).classList.toggle('hide', i !== n); $('t' + i).className = i === n ? 'on' : ''; });
+  $('rangebar').classList.toggle('hide', !(n === 2 || n === 3));
+  window.scrollTo(0, 0);
+  if (n === 2 || n === 3) { if (!$('from').value) quick(n === 3 ? 2 : 0); else loadActive(true); }
+  if (n === 4) admInit();
 }
+
+/* ====================== FORM BÁO CÁO ====================== */
 function opts() {
-  const l = CONF.members[$('name').value] || [];
+  const l = (CONF && CONF.members[$('name').value]) || [];
   return '<option value="">-- Chọn game --</option>' + l.map(g => '<option>' + esc(g) + '</option>').join('');
 }
 function newBlock() {
@@ -178,6 +346,7 @@ function newBlock() {
       '<textarea class="ta-p" placeholder="Mã đơn lỗi hoặc chưa up, mỗi dòng 1 mã" oninput="count()"></textarea>' +
       '<div class="wm w-p hide"></div></div>' +
     '</div>' +
+    '<div class="names hide"></div>' +
     '<div class="noterow hide"><input class="nt" placeholder="Lý do chưa xuất (bắt buộc): đơn lỗi, chưa up..."></div>';
   return d;
 }
@@ -224,8 +393,12 @@ async function fetchOrders() {
     else if (!list.length) { show(fm, 'Cả ' + skipped + ' đơn của ngày này đã được báo cáo trước đó, không có gì mới để gửi.', 'info'); }
     else {
       const by = {};
-      list.forEach(o => { (by[o.game] = by[o.game] || { exp: [], pen: [], st: [] }); const g = by[o.game];
-        if (o.cls === 'done') g.exp.push(o.stt); else { g.pen.push(o.stt); const s = o.raw || 'Chưa cập nhật trạng thái'; if (g.st.indexOf(s) < 0) g.st.push(s); } });
+      list.forEach(o => {
+        const g = by[o.game] = by[o.game] || { exp: [], pen: [], st: [], names: [] };
+        if (o.cls === 'done') g.exp.push(o.stt); else { g.pen.push(o.stt); const s = o.raw || 'Chưa cập nhật trạng thái'; if (g.st.indexOf(s) < 0) g.st.push(s); }
+        const extra = o.genre || (o.idea ? o.idea.slice(0, 32) : '');
+        g.names.push('#' + o.stt + (extra ? ' · ' + extra : ''));
+      });
       $('rows').innerHTML = '';
       Object.keys(by).forEach(game => {
         const b = newBlock(), sel = b.querySelector('.g');
@@ -234,6 +407,9 @@ async function fetchOrders() {
         b.querySelector('.ta-e').value = by[game].exp.join('\n');
         b.querySelector('.ta-p').value = by[game].pen.join('\n');
         b.querySelector('.nt').value = by[game].st.join(', ');
+        const nm = b.querySelector('.names');
+        nm.textContent = 'Tên đơn: ' + game + ' ' + by[game].names.join(' | ');
+        nm.classList.remove('hide');
         $('rows').appendChild(b);
       });
       count();
@@ -255,35 +431,101 @@ async function send() {
     show($('msg'), j.message, j.ok ? 'okm' : 'err');
     if (j.ok) {
       $('from').value = $('to').value = $('day').value;
-      $('msg').innerHTML = esc(j.message) + ' <a href="#" onclick="tab(2);return false" style="font-weight:700;color:#166534">Xem tổng hợp</a>';
+      $('msg').innerHTML = esc(j.message) + ' <a href="#" onclick="tab(3);return false" style="font-weight:700;color:#166534">Xem theo dõi đơn</a>';
       $('rows').innerHTML = ''; addRow(); $('reason').value = ''; $('zero').checked = false; toggleZero(); $('fmsg').style.display = 'none'; count();
     }
   } catch (e) { show($('msg'), 'Lỗi: ' + (e.message || e), 'err'); }
   $('send').disabled = false;
 }
 
+/* ====================== KHOẢNG NGÀY DÙNG CHUNG ====================== */
 function quick(k) {
   const t = shift(0);
   const r = [[t, t], [shift(-1), shift(-1)], [shift(-6), t], [t.slice(0, 8) + '01', t]][k];
   $('from').value = r[0]; $('to').value = r[1];
-  loadSummary(false, k);
+  loadActive(false, k);
 }
-async function loadSummary(custom, k, silent) {
-  if (!silent) {
-    document.querySelectorAll('.bar button').forEach((b, i) => b.classList.toggle('on', !custom && i === k));
-    $('sum').innerHTML = '<div class="empty">Đang tải...</div>';
+function loadActive(custom, k, silent) {
+  if (!silent) document.querySelectorAll('#rangebar .bar button').forEach((b, i) => b.classList.toggle('on', !custom && i === k));
+  return CUR === 3 ? loadTracker(silent) : loadSummary(silent);
+}
+const stamp = () => { $('upd').textContent = 'Cập nhật ' + new Date().toLocaleTimeString('vi-VN'); };
+
+/* ====================== THEO DÕI ĐƠN (WORKFLOW) ====================== */
+const FLAGS = {
+  mismatch: ['Lệch', 'tg-bad', 'Báo cáo ghi Đã xuất nhưng sheet order chưa Hoàn Thành'],
+  need: ['Chờ báo cáo', 'tg-warn', 'Sheet order đã Hoàn Thành nhưng chưa có trong báo cáo'],
+  refile: ['Cần báo lại', 'tg-warn', 'Sheet order đã xong, báo cáo còn ghi Chưa xuất'],
+  open: ['Tồn', 'tg-warn', 'Đã báo Chưa xuất và chưa xuất lại'],
+  nostatus: ['Chưa có trạng thái', 'tg-bad', 'Ô trạng thái trong sheet order còn trống'],
+  doing: ['Đang làm', 'tg-info', 'Đã nhận hoặc đang tiến hành'],
+  ok: ['Khớp', 'tg-ok', 'Sheet order Hoàn Thành và đã báo cáo Đã xuất'],
+  legacy: ['Cũ', 'tg-gray', 'Đơn trước ngày bắt đầu đối chiếu, không tính cảnh báo']
+};
+const FORDER = ['mismatch', 'need', 'refile', 'open', 'nostatus', 'doing', 'ok', 'legacy'];
+async function loadTracker(silent) {
+  if (!silent) $('trk').innerHTML = '<div class="empty">Đang tải...</div>';
+  try { TRK = await run('orderTracker', $('from').value, $('to').value); renderTracker(); stamp(); }
+  catch (e) { $('trk').innerHTML = '<div class="alert bad">Lỗi tải dữ liệu: ' + esc(e.message || e) + '</div>'; }
+}
+function setFlag(f) { TRKF = TRKF === f ? '' : f; renderTracker(); }
+function setPerson(p) { TRKP = p; renderTracker(); }
+function renderTracker() {
+  const s = TRK; if (!s) return;
+  const f = s.funnel;
+  let h = '<details class="how"><summary>Quy trình của một đơn</summary><ol>' +
+    '<li><b>Giao đơn</b>: đơn được ghi vào sheet order cùng người làm và ngày giao.</li>' +
+    '<li><b>Đang làm</b>: người làm đổi trạng thái thành Đã Nhận, Đang tiến hành...</li>' +
+    '<li><b>Hoàn thành</b>: người làm đổi trạng thái thành Hoàn Thành trong sheet order.</li>' +
+    '<li><b>Báo cáo</b>: cuối ngày người làm lấy đơn từ sheet order và gửi báo cáo (Đã xuất hoặc Chưa xuất).</li>' +
+    '<li><b>Đối chiếu</b>: hệ thống so sánh sheet order với báo cáo từng đơn và gắn nhãn Khớp, Chờ báo cáo, Lệch...</li></ol></details>';
+  h += '<div class="flow"><div class="st"><b>' + f.assigned + '</b><span>1. Đã giao</span></div><div class="ar">→</div>' +
+    '<div class="st"><b>' + (f.doing + f.none) + '</b><span>2. Đang làm / chưa cập nhật</span></div><div class="ar">→</div>' +
+    '<div class="st"><b style="color:#166534">' + f.done + '</b><span>3. Hoàn thành (sheet order)</span></div><div class="ar">→</div>' +
+    '<div class="st"><b style="color:#3730a3">' + f.reported + '</b><span>4. Đã báo cáo xuất</span></div></div>';
+  h += '<div class="fchips"><button class="fchip' + (TRKF ? '' : ' on') + '" onclick="setFlag(\'\')">Tất cả<i>' + s.total + '</i></button>' +
+    FORDER.filter(k => s.flags[k]).map(k => '<button class="fchip' + (TRKF === k ? ' on' : '') + '" title="' + esc(FLAGS[k][2]) + '" onclick="setFlag(\'' + k + '\')">' + FLAGS[k][0] + '<i>' + s.flags[k] + '</i></button>').join('') + '</div>';
+  const people = CONF ? Object.keys(CONF.members) : [];
+  h += '<div style="margin-bottom:12px"><select onchange="setPerson(this.value)" style="width:auto;min-width:160px"><option value="">Tất cả người làm</option>' +
+    people.map(n => '<option' + (TRKP === n ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></div>';
+  const rows = s.rows.filter(r => (!TRKF || r.flag === TRKF) && (!TRKP || r.name === TRKP));
+  if (!rows.length) h += '<div class="empty">Không có đơn nào khớp bộ lọc trong kỳ này.</div>';
+  else {
+    h += '<table class="rt"><tr class="h"><th>Tên đơn</th><th>Người làm</th><th>Ngày giao</th><th>Deadline</th><th>Sheet order</th><th>Báo cáo</th><th>Kết luận</th></tr>';
+    rows.forEach(r => {
+      const extra = r.genre || (r.idea ? r.idea.slice(0, 40) : '');
+      const sc = r.cls === 'done' ? 'tg-ok' : (r.cls === 'doing' ? 'tg-info' : 'tg-bad');
+      h += '<tr>' + td('Tên đơn', '<span class="title"><b>' + esc(r.game) + ' #' + esc(r.stt) + '</b>' + (extra ? '<small>' + esc(extra) + '</small>' : '') + '</span>') +
+        td('Người làm', esc(r.name)) + td('Ngày giao', fmt(r.day)) + td('Deadline', fmt(r.deadline), r.deadline ? '' : 'emp') +
+        td('Sheet order', '<span class="tag ' + sc + '">' + esc(r.sheet) + '</span>') +
+        td('Báo cáo', r.rep ? '<span class="tag ' + (r.rep === 'Đã xuất' ? 'tg-ok' : 'tg-warn') + '">' + r.rep + '</span>' : '<span class="muted">Chưa báo</span>') +
+        td('Kết luận', '<span class="tag ' + FLAGS[r.flag][1] + '">' + FLAGS[r.flag][0] + '</span>') + '</tr>';
+    });
+    h += '</table>';
+    if (s.total > s.rows.length) h += '<div class="empty">Hiển thị ' + s.rows.length + ' đơn đầu trong ' + s.total + ' đơn (ưu tiên đơn cần xử lý).</div>';
   }
-  try {
-    renderSummary(await run('summary', $('from').value, $('to').value));
-    $('upd').textContent = 'Cập nhật ' + new Date().toLocaleTimeString('vi-VN');
-  } catch (e) { $('sum').innerHTML = '<div class="alert">Lỗi tải dữ liệu: ' + esc(e.message || e) + '</div>'; }
+  h += '<h2 style="margin-top:22px">Báo cáo không tìm thấy trong sheet order (' + s.orphans.length + ')</h2>';
+  if (!s.orphans.length) h += '<div class="alert good">Mọi mã đơn đã báo cáo đều có trong sheet order.</div>';
+  else {
+    h += '<div class="sub">Thường do nhập tay sai game, sai số STT hoặc sai tháng. Tổ trưởng có thể sửa ở tab Quản trị.</div><table class="rt"><tr class="h"><th>Ngày</th><th>Người báo</th><th>Game</th><th>Mã đơn</th><th>Trạng thái báo</th></tr>';
+    s.orphans.forEach(o => { h += '<tr>' + td('Ngày', fmt(o.day)) + td('Người báo', esc(o.name)) + td('Game', esc(o.game)) + td('Mã đơn', '<span class="chip p">' + esc(o.code) + '</span>') + td('Trạng thái báo', esc(o.state)) + '</tr>'; });
+    h += '</table>';
+  }
+  if (s.start) h += '<div class="muted" style="margin-top:12px">Ngày bắt đầu đối chiếu: ' + esc(s.start) + '. Đơn Hoàn Thành giao trước ngày này mà chưa báo cáo được ghi là "Cũ".</div>';
+  $('trk').innerHTML = h;
+}
+
+/* ====================== TỔNG HỢP ====================== */
+async function loadSummary(silent) {
+  if (!silent) $('sum').innerHTML = '<div class="empty">Đang tải...</div>';
+  try { renderSummary(await run('summary', $('from').value, $('to').value)); stamp(); }
+  catch (e) { $('sum').innerHTML = '<div class="alert">Lỗi tải dữ liệu: ' + esc(e.message || e) + '</div>'; }
 }
 function chips(g) {
   return g.exported.map(c => '<span class="chip">' + esc(c) + '</span>').join('') +
     g.pending.map(p => '<span class="chip ' + (p.open ? 'p' : 'f') + '" title="' + (p.open ? 'Còn tồn' : 'Đã xuất lại') + '">' + esc(p.code) + '</span>').join('');
 }
 function renderSummary(s) {
-  MEM = s.members;
   const k = s.kpi, single = s.from === s.to;
   const max = Math.max(1, ...s.members.map(m => m.total)), gmax = Math.max(1, ...s.games.map(g => g.total));
   let h = k.missing.length
@@ -291,46 +533,46 @@ function renderSummary(s) {
     : '<div class="alert good">Tất cả thành viên đã báo cáo.</div>';
   h += '<div class="kpi"><div class="k1"><b>' + k.total + '</b><span>Tổng đơn</span></div><div class="k2"><b>' + k.exported + '</b><span>Đã xuất</span></div>' +
     '<div class="k3"><b>' + k.pending + '</b><span>Chưa xuất</span></div><div class="k4"><b>' + k.reported + '/' + k.n + '</b><span>Đã báo cáo</span></div></div>';
-  h += '<h2 style="margin-top:0">Theo thành viên <span style="font-weight:400;color:#9ca3af;font-size:12px">(bấm vào dòng để xem mã đơn. Cột "Sheet order" là số đơn Hoàn Thành trong sheet order để đối chiếu)</span></h2><div class="scroll"><table><tr><th>Thành viên</th><th>Báo cáo</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th class="n">Sheet order</th><th style="width:14%">Tỷ trọng</th></tr>';
+  h += '<h2 style="margin-top:0">Theo thành viên <span class="muted">(bấm vào dòng để xem mã đơn. Cột "Sheet order" là số đơn Hoàn Thành trong sheet order để đối chiếu)</span></h2>' +
+    '<table class="rt"><tr class="h"><th>Thành viên</th><th>Báo cáo</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th class="n">Sheet order</th><th style="width:14%">Tỷ trọng</th></tr>';
   s.members.forEach((m, i) => {
-    h += '<tr class="m" onclick="toggleM(' + i + ')"><td><b>' + esc(m.name) + '</b></td><td>' +
-      (m.reported ? '<span class="tag t-ok">Đã báo cáo</span>' : '<span class="tag t-no">Chưa báo cáo</span>') +
-      '</td><td class="n"><b>' + m.total + '</b></td><td class="n">' + m.exported + '</td><td class="n">' + (m.pending ? '<b style="color:#92400e">' + m.pending + '</b>' : 0) +
-      '</td><td class="n" id="rc' + i + '" style="white-space:nowrap">…</td><td><div class="meter"><i style="width:' + Math.round(m.total / max * 100) + '%"></i></div></td></tr>' +
+    h += '<tr class="m" onclick="toggleM(' + i + ')">' + td('Thành viên', '<b>' + esc(m.name) + '</b>') +
+      td('Báo cáo', m.reported ? '<span class="tag tg-ok">Đã báo cáo</span>' : '<span class="tag tg-warn">Chưa báo cáo</span>') +
+      td('Tổng', '<b>' + m.total + '</b>', 'n') + td('Đã xuất', m.exported, 'n') + td('Chưa xuất', m.pending ? '<b style="color:#92400e">' + m.pending + '</b>' : 0, 'n') +
+      '<td class="n" data-label="Sheet order" id="rc' + i + '" style="white-space:nowrap">…</td>' +
+      td('Tỷ trọng', '<div class="meter"><i style="width:' + Math.round(m.total / max * 100) + '%"></i></div>') + '</tr>' +
       '<tr class="detail hide" id="d' + i + '"><td colspan="7">' + memberDetail(m) + '</td></tr>';
   });
-  h += '<tr class="sumrow"><td colspan="2">Tổng team</td><td class="n">' + k.total + '</td><td class="n">' + k.exported + '</td><td class="n">' + k.pending + '</td><td class="n" id="rcT"></td><td></td></tr></table></div>';
-  h += '<h2>Theo game</h2>';
+  h += '<tr class="sumrow">' + td('Tổng team', '<b>Tổng team</b>', 'nol') + td('', '', 'nol emp') + td('Tổng', k.total, 'n') + td('Đã xuất', k.exported, 'n') + td('Chưa xuất', k.pending, 'n') + '<td class="n" data-label="Sheet order" id="rcT"></td><td></td></tr></table>';
+  h += '<h2 style="margin-top:22px">Theo game</h2>';
   if (!s.games.length) h += '<div class="empty">Chưa có đơn trong kỳ này.</div>';
   else {
-    h += '<div class="scroll"><table><tr><th>Game</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th style="width:28%">Tỷ trọng</th></tr>';
-    s.games.forEach(g => { h += '<tr><td><b>' + esc(g.game) + '</b></td><td class="n"><b>' + g.total + '</b></td><td class="n">' + g.exported + '</td><td class="n">' + (g.pending ? '<b style="color:#92400e">' + g.pending + '</b>' : 0) + '</td><td><div class="meter"><i style="width:' + Math.round(g.total / gmax * 100) + '%"></i></div></td></tr>'; });
-    h += '</table></div>';
+    h += '<table class="rt"><tr class="h"><th>Game</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th style="width:28%">Tỷ trọng</th></tr>';
+    s.games.forEach(g => { h += '<tr>' + td('Game', '<b>' + esc(g.game) + '</b>') + td('Tổng', '<b>' + g.total + '</b>', 'n') + td('Đã xuất', g.exported, 'n') + td('Chưa xuất', g.pending ? '<b style="color:#92400e">' + g.pending + '</b>' : 0, 'n') + td('Tỷ trọng', '<div class="meter"><i style="width:' + Math.round(g.total / gmax * 100) + '%"></i></div>') + '</tr>'; });
+    h += '</table>';
   }
-  h += '<h2>Đơn còn tồn cần xử lý (' + s.open.length + ')</h2>';
+  h += '<h2 style="margin-top:22px">Đơn còn tồn cần xử lý (' + s.open.length + ')</h2>';
   if (!s.open.length) h += '<div class="alert good">Không có đơn nào đang tồn.</div>';
   else {
-    h += '<div class="scroll"><table><tr><th>Mã đơn</th><th>Game</th><th>Người làm</th><th>Ngày báo</th><th>Ghi chú</th></tr>';
-    s.open.forEach(o => { h += '<tr><td><span class="chip p">' + esc(o.code) + '</span></td><td>' + esc(o.game) + '</td><td>' + esc(o.name) + '</td><td>' + esc(o.day) + '</td><td>' + esc(o.note) + '</td></tr>'; });
-    h += '</table></div>';
+    h += '<table class="rt"><tr class="h"><th>Mã đơn</th><th>Game</th><th>Người làm</th><th>Ngày báo</th><th>Ghi chú</th></tr>';
+    s.open.forEach(o => { h += '<tr>' + td('Mã đơn', '<span class="chip p">' + esc(o.code) + '</span>') + td('Game', esc(o.game)) + td('Người làm', esc(o.name)) + td('Ngày báo', esc(o.day)) + td('Ghi chú', esc(o.note)) + '</tr>'; });
+    h += '</table>';
   }
   $('sum').innerHTML = h;
-  CURRENT = s;
+  SUMCUR = s;
   run('reconcile', s.from, s.to).then(r => fillRecon(s, r)).catch(() => {
     s.members.forEach((m, i) => { const c = $('rc' + i); if (c) c.textContent = '-'; });
   });
 }
 function fillRecon(s, r) {
-  if (s !== CURRENT) return;
+  if (s !== SUMCUR) return;
   let tot = 0;
   s.members.forEach((m, i) => {
     const c = $('rc' + i), o = r[m.name];
     if (!c || !o) return;
     tot += o.orderDone;
     const d = o.orderDone - m.exported;
-    const badge = d === 0 ? '<span class="tag t-ok">Khớp</span>'
-      : d > 0 ? '<span class="tag t-no">Báo thiếu ' + d + '</span>'
-      : '<span class="tag" style="background:#fee2e2;color:#991b1b">Báo dư ' + (-d) + '</span>';
+    const badge = d === 0 ? '<span class="tag tg-ok">Khớp</span>' : d > 0 ? '<span class="tag tg-warn">Báo thiếu ' + d + '</span>' : '<span class="tag tg-bad">Báo dư ' + (-d) + '</span>';
     c.innerHTML = '<b>' + o.orderDone + '</b> ' + badge;
   });
   if ($('rcT')) $('rcT').textContent = tot;
@@ -345,5 +587,209 @@ function memberDetail(m) {
   return h || '<span class="empty">Không có đơn trong kỳ này.</span>';
 }
 function toggleM(i) { $('d' + i).classList.toggle('hide'); }
+
+/* ====================== QUẢN TRỊ ====================== */
+const adm = (fn, ...a) => run(fn, ADM, ...a);
+const toast = (m, ok) => { const t = $('admToast'); show(t, m, ok ? 'okm' : 'err'); t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+function admErr(e) {
+  const m = (e && e.message) || String(e);
+  if (/Mã quản trị không đúng/.test(m)) { admLogout(); show($('admMsg'), 'Phiên hết hạn hoặc mã không đúng. Hãy đăng nhập lại.', 'err'); }
+  else toast(m, false);
+}
+function admInit() {
+  if (ADM) { $('admLoginBox').classList.add('hide'); $('admPanel').classList.remove('hide'); if (!$('ar-from').value) { $('ar-from').value = shift(-6); $('ar-to').value = shift(0); fillAdmNames(); } admSec(ADMSEC); }
+  else { $('admLoginBox').classList.remove('hide'); $('admPanel').classList.add('hide'); }
+}
+let ADMSEC = 'rep';
+async function admLogin() {
+  const c = $('admCode').value.trim();
+  if (!c) return show($('admMsg'), 'Vui lòng nhập mã quản trị.', 'err');
+  try {
+    await run('adminLogin', c);
+    ADM = c; try { sessionStorage.setItem('t3adm', c); } catch (e) {}
+    $('admCode').value = ''; $('admMsg').style.display = 'none'; admInit();
+  } catch (e) { show($('admMsg'), e.message || String(e), 'err'); }
+}
+function admLogout() {
+  ADM = ''; try { sessionStorage.removeItem('t3adm'); } catch (e) {}
+  $('admPanel').classList.add('hide'); $('admLoginBox').classList.remove('hide');
+}
+function fillAdmNames() {
+  const s = $('ar-name'); s.innerHTML = '<option value="">Tất cả</option>';
+  Object.keys(CONF.members).forEach(n => s.add(new Option(n, n)));
+}
+function admSec(k) {
+  ADMSEC = k;
+  ['rep', 'mem', 'src', 'log', 'code'].forEach(x => { $('as-' + x).classList.toggle('hide', x !== k); $('ab-' + x).classList.toggle('on', x === k); });
+  $('admToast').style.display = 'none';
+  if (k === 'rep') admLoadReports(); else if (k === 'mem') admLoadMembers(); else if (k === 'src') admLoadSource(); else if (k === 'log') admLoadAudit();
+}
+
+/* --- báo cáo đã gửi --- */
+async function admLoadReports() {
+  $('ar-list').innerHTML = '<div class="empty">Đang tải...</div>';
+  try {
+    const r = await adm('adminReports', $('ar-from').value, $('ar-to').value, $('ar-name').value);
+    ADMROWS = {}; r.rows.forEach(x => { ADMROWS[x.id] = x; });
+    if (!r.rows.length) { $('ar-list').innerHTML = '<div class="empty">Không có báo cáo nào trong khoảng này.</div>'; return; }
+    let h = '<table class="rt"><tr class="h"><th>Ngày</th><th>Tên</th><th>Game</th><th class="n">SL</th><th>Mã đã xuất</th><th>Mã chưa xuất</th><th>Ghi chú / Lý do</th><th></th></tr>';
+    r.rows.forEach(x => {
+      h += '<tr>' + td('Ngày', fmt(x.day)) + td('Tên', esc(x.name)) + td('Game', x.game ? esc(x.game) : '<span class="muted">Không có đơn</span>') +
+        td('Số lượng', x.qty, 'n') + td('Đã xuất', '<span class="mono">' + esc(x.exp) + '</span>', x.exp ? '' : 'emp') + td('Chưa xuất', '<span class="mono">' + esc(x.pen) + '</span>', x.pen ? '' : 'emp') +
+        td('Ghi chú', esc(x.note || x.reason), (x.note || x.reason) ? '' : 'emp') +
+        '<td class="nol"><div class="rowbtn"><button class="btn-edit" onclick="admEdit(\'' + x.id + '\')">Sửa</button><button class="btn-del" onclick="admDel(\'' + x.id + '\')">Xoá</button></div></td></tr>';
+    });
+    h += '</table>';
+    if (r.total > r.rows.length) h += '<div class="empty">Hiển thị ' + r.rows.length + ' dòng mới nhất trong ' + r.total + ' dòng. Thu hẹp khoảng ngày để xem thêm.</div>';
+    $('ar-list').innerHTML = h;
+  } catch (e) { $('ar-list').innerHTML = ''; admErr(e); }
+}
+function admEdit(id) {
+  const x = ADMROWS[id]; if (!x) return;
+  EDID = id;
+  const sel = $('ed-name'); sel.innerHTML = '';
+  Object.keys(CONF.members).forEach(n => sel.add(new Option(n, n)));
+  if (![...sel.options].some(o => o.value === x.name)) sel.add(new Option(x.name, x.name));
+  sel.value = x.name;
+  $('ed-date').value = x.day; $('ed-game').value = x.game;
+  $('ed-exp').value = x.exp.split(/\s*,\s*/).filter(Boolean).join('\n');
+  $('ed-pen').value = x.pen.split(/\s*,\s*/).filter(Boolean).join('\n');
+  $('ed-note').value = x.note; $('ed-reason').value = x.reason;
+  $('ed-games').innerHTML = (CONF.members[x.name] || []).map(g => '<option value="' + esc(g) + '">').join('');
+  $('ed-msg').style.display = 'none';
+  $('modal').classList.remove('hide'); document.body.style.overflow = 'hidden';
+}
+function closeModal() { $('modal').classList.add('hide'); document.body.style.overflow = ''; }
+async function admSaveEdit() {
+  $('ed-save').disabled = true;
+  try {
+    const r = await adm('adminUpdateReport', EDID, { date: $('ed-date').value, name: $('ed-name').value, game: $('ed-game').value,
+      exported: $('ed-exp').value, pending: $('ed-pen').value, note: $('ed-note').value, reason: $('ed-reason').value });
+    if (r.ok) { closeModal(); toast(r.message, true); admLoadReports(); } else show($('ed-msg'), r.message, 'err');
+  } catch (e) { closeModal(); admErr(e); }
+  $('ed-save').disabled = false;
+}
+async function admDel(id) {
+  const x = ADMROWS[id]; if (!x) return;
+  if (!confirm('Xoá báo cáo của ' + x.name + ' ngày ' + x.day + (x.game ? ' (' + x.game + ', ' + x.qty + ' đơn)' : ' (không có đơn)') + '?\nNội dung cũ sẽ được lưu trong Nhật ký.')) return;
+  try { const r = await adm('adminDeleteReport', id); toast(r.message, r.ok); admLoadReports(); } catch (e) { admErr(e); }
+}
+
+/* --- thành viên và game --- */
+function memberRow(n, games) {
+  return '<div class="mrow"><input class="mn" value="' + esc(n) + '" placeholder="Tên thành viên"><textarea class="mg" placeholder="Mỗi dòng một game">' + esc(games.join('\n')) +
+    '</textarea><button type="button" class="del" onclick="this.closest(\'.mrow\').remove()">Xoá</button></div>';
+}
+async function admLoadMembers() {
+  try { ACFG = await adm('adminConfig'); $('mem-list').innerHTML = Object.keys(ACFG.members).map(n => memberRow(n, ACFG.members[n])).join(''); }
+  catch (e) { admErr(e); }
+}
+function addMember() { $('mem-list').insertAdjacentHTML('beforeend', memberRow('', [])); }
+async function saveMembers() {
+  const m = {};
+  document.querySelectorAll('#mem-list .mrow').forEach(r => {
+    const n = r.querySelector('.mn').value.trim(); if (!n) return;
+    m[n] = r.querySelector('.mg').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  });
+  try {
+    const r = await adm('adminSaveMembers', m);
+    toast(r.message, r.ok);
+    if (r.ok) { CONF = await run('getConfig'); fillNames(); fillAdmNames(); refreshGames(); }
+  } catch (e) { admErr(e); }
+}
+
+/* --- kết nối sheet order --- */
+const COLDEFS = [['date', 'Ngày giao'], ['stt', 'STT (mã đơn)'], ['game', 'Game'], ['person', 'Người làm'], ['status', 'Trạng thái'], ['deadline', 'Deadline'], ['note', 'Ghi chú'], ['idea', 'Idea'], ['genre', 'Thể loại']];
+function aliasRow(raw, member) {
+  const names = ACFG ? Object.keys(ACFG.members) : Object.keys(CONF.members);
+  return '<div class="arow"><input class="an" value="' + esc(raw) + '" placeholder="Tên trong sheet order"><select class="am">' +
+    names.map(n => '<option' + (n === member ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
+    '<button type="button" class="del" onclick="this.closest(\'.arow\').remove()">Xoá</button></div>';
+}
+function addAlias(raw, member) { $('src-alias').insertAdjacentHTML('beforeend', aliasRow(raw, member)); }
+async function admLoadSource() {
+  try {
+    ACFG = await adm('adminConfig');
+    const s = ACFG.source;
+    $('src-url').value = s.url; $('src-head').value = s.statusHeader; $('src-start').value = s.startDate || '';
+    $('src-cols').innerHTML = COLDEFS.map(c => '<div><label>' + c[1] + '</label><input data-k="' + c[0] + '" value="' + esc(s.cols[c[0]] || '') + '" maxlength="2" style="text-transform:uppercase"></div>').join('');
+    $('src-alias').innerHTML = Object.keys(ACFG.aliases).map(a => aliasRow(a, ACFG.aliases[a])).join('');
+    admDiagnose();
+  } catch (e) { admErr(e); }
+}
+async function saveSource() {
+  const cols = {};
+  document.querySelectorAll('#src-cols input').forEach(i => { cols[i.dataset.k] = i.value.trim().toUpperCase(); });
+  const aliases = {};
+  document.querySelectorAll('#src-alias .arow').forEach(r => { const a = r.querySelector('.an').value.trim(); if (a) aliases[a] = r.querySelector('.am').value; });
+  const boxes = document.querySelectorAll('#diag .tabchk');
+  const payload = { url: $('src-url').value, statusHeader: $('src-head').value, startDate: $('src-start').value, cols, aliases };
+  if (boxes.length) payload.excludeTabs = [...boxes].filter(b => !b.checked).map(b => b.dataset.name);
+  try {
+    const r = await adm('adminSaveSource', payload);
+    toast(r.message, r.ok);
+    if (r.ok) { CONF = await run('getConfig'); admDiagnose(); }
+  } catch (e) { admErr(e); }
+}
+async function admClear() { try { const r = await adm('adminClearCache'); toast(r.message, r.ok); admDiagnose(); } catch (e) { admErr(e); } }
+async function admDiagnose() {
+  $('diag').innerHTML = '<div class="empty">Đang kiểm tra kết nối (có thể mất 10 đến 20 giây)...</div>';
+  try {
+    const d = await adm('adminDiagnose');
+    const okTabs = d.tabs.filter(t => t.ok).length;
+    let h = d.matched
+      ? '<div class="alert good">Kết nối tốt: đọc được <b>' + d.matched + '</b> đơn của team từ <b>' + okTabs + '</b> tab hợp lệ. <a href="' + esc(d.url) + '" target="_blank" rel="noopener">Mở sheet order</a></div>'
+      : '<div class="alert bad">Chưa đọc được đơn nào của team. Kiểm tra cột, tiêu đề trạng thái và tên thành viên bên dưới.</div>';
+    h += '<h3>Các tab trong sheet order <span class="muted">(bỏ tích tab cũ hoặc tab thử để hệ thống đọc nhanh hơn, rồi bấm Lưu. Tab mới như VE T12 sẽ tự được đọc)</span></h3>' +
+      '<table class="rt"><tr class="h"><th>Đọc</th><th>Tab</th><th class="n">Số dòng</th><th>Kết quả</th><th class="n">Đơn của team</th></tr>';
+    d.tabs.forEach(t => {
+      const chk = (t.ok || t.excluded) ? '<input type="checkbox" class="tabchk" data-name="' + esc(t.name) + '"' + (t.excluded ? '' : ' checked') + ' style="width:22px;height:22px;min-height:0">' : '<span class="muted">-</span>';
+      const res = t.ok ? '<span class="tag tg-ok">Đọc được</span>'
+        : t.excluded ? '<span class="tag tg-gray">Đã tắt</span>'
+        : '<span class="tag tg-gray" title="' + esc(t.reason) + '">Bỏ qua</span> <span class="muted">' + esc(t.reason) + '</span>';
+      h += '<tr>' + td('Đọc', chk) + td('Tab', esc(t.name)) + td('Số dòng', t.rows, 'n') + td('Kết quả', res) + td('Đơn của team', t.matched, 'n') + '</tr>';
+    });
+    h += '</table><h3>Số đơn theo thành viên</h3><div>' + Object.keys(d.byMember).map(n => '<span class="chip' + (d.byMember[n] ? '' : ' p') + '">' + esc(n) + ': ' + d.byMember[n] + '</span>').join('') + '</div>';
+    h += '<h3>Trạng thái trong sheet order (của team)</h3><div>' + Object.keys(d.status).map(k => '<span class="chip">' + esc(k) + ': ' + d.status[k] + '</span>').join('') + '</div>';
+    h += '<h3>Tên người làm không thuộc team <span class="muted">(bỏ qua. Nếu là cách viết khác của thành viên, hãy gán bí danh rồi Lưu)</span></h3>';
+    if (!d.unmatched.length) h += '<div class="empty">Không có.</div>';
+    else {
+      h += '<table class="rt"><tr class="h"><th>Tên trong sheet order</th><th class="n">Số đơn</th><th>Gán cho</th></tr>';
+      const names = Object.keys(CONF.members);
+      d.unmatched.forEach((u, i) => {
+        h += '<tr>' + td('Tên', esc(u.name)) + td('Số đơn', u.count, 'n') + td('Gán cho', '<span class="rowbtn" style="justify-content:flex-end"><select id="um' + i + '" style="width:auto">' + names.map(n => '<option>' + esc(n) + '</option>').join('') + '</select><button class="ghost" onclick="addAlias(' + JSON.stringify(u.name).replace(/"/g, '&quot;') + ',$(\'um' + i + '\').value)">Gán</button></span>') + '</tr>';
+      });
+      h += '</table>';
+    }
+    if (d.sample.length) {
+      h += '<h3>Ví dụ 5 đơn đầu đọc được</h3><table class="rt"><tr class="h"><th>Tên đơn</th><th>Người làm</th><th>Ngày giao</th><th>Trạng thái</th></tr>';
+      d.sample.forEach(o => { h += '<tr>' + td('Tên đơn', '<b>' + esc(o.game) + ' #' + esc(o.stt) + '</b>') + td('Người làm', esc(o.name)) + td('Ngày giao', fmt(o.day)) + td('Trạng thái', esc(o.raw || '(trống)')) + '</tr>'; });
+      h += '</table>';
+    }
+    h += '<div class="muted" style="margin-top:10px">Kiểm tra lúc ' + esc(d.checkedAt) + '</div>';
+    $('diag').innerHTML = h;
+  } catch (e) { $('diag').innerHTML = ''; admErr(e); }
+}
+
+/* --- nhật ký, đổi mã --- */
+async function admLoadAudit() {
+  try {
+    const rows = await adm('adminAudit', 100);
+    if (!rows.length) { $('log-list').innerHTML = '<div class="empty">Chưa có thao tác nào.</div>'; return; }
+    let h = '<table class="rt"><tr class="h"><th>Thời gian</th><th>Hành động</th><th>ID</th><th>Chi tiết</th></tr>';
+    rows.forEach(r => { h += '<tr>' + td('Thời gian', esc(r.time)) + td('Hành động', '<b>' + esc(r.action) + '</b>') + td('ID', '<span class="mono">' + esc(r.id) + '</span>') + td('Chi tiết', '<details><summary>Xem</summary><div class="mono" style="max-width:520px;white-space:pre-wrap;text-align:left">' + esc(r.detail) + '</div></details>', 'full') + '</tr>'; });
+    $('log-list').innerHTML = h + '</table>';
+  } catch (e) { admErr(e); }
+}
+async function admChangeCode() {
+  const a = $('nc1').value, b = $('nc2').value;
+  if (a !== b) return toast('Hai lần nhập mã mới không giống nhau.', false);
+  try {
+    const r = await adm('adminChangeCode', a);
+    toast(r.message, r.ok);
+    if (r.ok) { ADM = a; try { sessionStorage.setItem('t3adm', a); } catch (e) {} $('nc1').value = $('nc2').value = ''; }
+  } catch (e) { admErr(e); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) closeModal(); });
 init();
 </script></body></html>
