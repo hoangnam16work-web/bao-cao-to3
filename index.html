@@ -103,7 +103,7 @@ tr.m{cursor:pointer}tr.m:hover td{background:#f8fafc}tr.sumrow td{background:#ee
 </div></div>
 </div>
 <script>
-let CONF, MEM = [];
+let CONF, MEM = [], CURRENT = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -133,13 +133,14 @@ async function init() {
     return;
   }
   $('team').textContent = CONF.team;
+  run('warm').catch(() => {});
   Object.keys(CONF.members).forEach(n => $('name').add(new Option(n, n)));
   const saved = localStorage.getItem('t3name');
   if (saved && CONF.members[saved]) $('name').value = saved;
   $('name').onchange = () => { localStorage.setItem('t3name', $('name').value); loadGames(); };
   addRow();
   loadGames();
-  setInterval(() => { if (!$('p2').classList.contains('hide') && !document.hidden) loadSummary(true, 0, true); }, 15000);
+  setInterval(() => { if (!$('p2').classList.contains('hide') && !document.hidden) loadSummary(true, 0, true); }, 60000);
 }
 function refreshGames() {
   document.querySelectorAll('#rows .g').forEach(s => {
@@ -217,8 +218,10 @@ async function fetchOrders() {
   if (hasInput() && !confirm('Thay nội dung đã nhập bằng đơn lấy từ sheet order?')) return;
   $('fetchBtn').disabled = true; show(fm, 'Đang lấy đơn từ sheet order...', 'info');
   try {
-    const list = await run('getOrders', $('name').value, $('day').value);
-    if (!list.length) { show(fm, 'Không thấy đơn nào của ' + $('name').value + ' ngày ' + $('day').value + ' trong sheet order. Bạn có thể nhập tay.', 'err'); }
+    const all = await run('getOrders', $('name').value, $('day').value);
+    const list = all.filter(o => !o.skip), skipped = all.length - list.length;
+    if (!all.length) { show(fm, 'Không thấy đơn nào của ' + $('name').value + ' ngày ' + $('day').value + ' trong sheet order. Bạn có thể nhập tay.', 'err'); }
+    else if (!list.length) { show(fm, 'Cả ' + skipped + ' đơn của ngày này đã được báo cáo trước đó, không có gì mới để gửi.', 'info'); }
     else {
       const by = {};
       list.forEach(o => { (by[o.game] = by[o.game] || { exp: [], pen: [], st: [] }); const g = by[o.game];
@@ -235,7 +238,8 @@ async function fetchOrders() {
       });
       count();
       const np = list.filter(o => o.cls !== 'done').length;
-      show(fm, 'Đã lấy ' + list.length + ' đơn (' + (list.length - np) + ' hoàn thành' + (np ? ', ' + np + ' chưa xong. Hãy kiểm tra ô ghi chú lý do' : '') + ').', 'okm');
+      show(fm, 'Đã lấy ' + list.length + ' đơn (' + (list.length - np) + ' hoàn thành' + (np ? ', ' + np + ' chưa xong. Hãy kiểm tra ô ghi chú lý do' : '') + ').' +
+        (skipped ? ' Bỏ qua ' + skipped + ' đơn đã báo cáo trước đó.' : ''), 'okm');
     }
   } catch (e) { show(fm, 'Lỗi: ' + (e.message || e), 'err'); }
   $('fetchBtn').disabled = false;
@@ -287,15 +291,15 @@ function renderSummary(s) {
     : '<div class="alert good">Tất cả thành viên đã báo cáo.</div>';
   h += '<div class="kpi"><div class="k1"><b>' + k.total + '</b><span>Tổng đơn</span></div><div class="k2"><b>' + k.exported + '</b><span>Đã xuất</span></div>' +
     '<div class="k3"><b>' + k.pending + '</b><span>Chưa xuất</span></div><div class="k4"><b>' + k.reported + '/' + k.n + '</b><span>Đã báo cáo</span></div></div>';
-  h += '<h2 style="margin-top:0">Theo thành viên <span style="font-weight:400;color:#9ca3af;font-size:12px">(bấm vào dòng để xem mã đơn)</span></h2><div class="scroll"><table><tr><th>Thành viên</th><th>Báo cáo</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th style="width:20%">Tỷ trọng</th></tr>';
+  h += '<h2 style="margin-top:0">Theo thành viên <span style="font-weight:400;color:#9ca3af;font-size:12px">(bấm vào dòng để xem mã đơn. Cột "Sheet order" là số đơn Hoàn Thành trong sheet order để đối chiếu)</span></h2><div class="scroll"><table><tr><th>Thành viên</th><th>Báo cáo</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th class="n">Sheet order</th><th style="width:14%">Tỷ trọng</th></tr>';
   s.members.forEach((m, i) => {
     h += '<tr class="m" onclick="toggleM(' + i + ')"><td><b>' + esc(m.name) + '</b></td><td>' +
       (m.reported ? '<span class="tag t-ok">Đã báo cáo</span>' : '<span class="tag t-no">Chưa báo cáo</span>') +
       '</td><td class="n"><b>' + m.total + '</b></td><td class="n">' + m.exported + '</td><td class="n">' + (m.pending ? '<b style="color:#92400e">' + m.pending + '</b>' : 0) +
-      '</td><td><div class="meter"><i style="width:' + Math.round(m.total / max * 100) + '%"></i></div></td></tr>' +
-      '<tr class="detail hide" id="d' + i + '"><td colspan="6">' + memberDetail(m) + '</td></tr>';
+      '</td><td class="n" id="rc' + i + '" style="white-space:nowrap">…</td><td><div class="meter"><i style="width:' + Math.round(m.total / max * 100) + '%"></i></div></td></tr>' +
+      '<tr class="detail hide" id="d' + i + '"><td colspan="7">' + memberDetail(m) + '</td></tr>';
   });
-  h += '<tr class="sumrow"><td colspan="2">Tổng team</td><td class="n">' + k.total + '</td><td class="n">' + k.exported + '</td><td class="n">' + k.pending + '</td><td></td></tr></table></div>';
+  h += '<tr class="sumrow"><td colspan="2">Tổng team</td><td class="n">' + k.total + '</td><td class="n">' + k.exported + '</td><td class="n">' + k.pending + '</td><td class="n" id="rcT"></td><td></td></tr></table></div>';
   h += '<h2>Theo game</h2>';
   if (!s.games.length) h += '<div class="empty">Chưa có đơn trong kỳ này.</div>';
   else {
@@ -311,6 +315,25 @@ function renderSummary(s) {
     h += '</table></div>';
   }
   $('sum').innerHTML = h;
+  CURRENT = s;
+  run('reconcile', s.from, s.to).then(r => fillRecon(s, r)).catch(() => {
+    s.members.forEach((m, i) => { const c = $('rc' + i); if (c) c.textContent = '-'; });
+  });
+}
+function fillRecon(s, r) {
+  if (s !== CURRENT) return;
+  let tot = 0;
+  s.members.forEach((m, i) => {
+    const c = $('rc' + i), o = r[m.name];
+    if (!c || !o) return;
+    tot += o.orderDone;
+    const d = o.orderDone - m.exported;
+    const badge = d === 0 ? '<span class="tag t-ok">Khớp</span>'
+      : d > 0 ? '<span class="tag t-no">Báo thiếu ' + d + '</span>'
+      : '<span class="tag" style="background:#fee2e2;color:#991b1b">Báo dư ' + (-d) + '</span>';
+    c.innerHTML = '<b>' + o.orderDone + '</b> ' + badge;
+  });
+  if ($('rcT')) $('rcT').textContent = tot;
 }
 function memberDetail(m) {
   let h = '';
