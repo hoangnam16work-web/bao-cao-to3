@@ -747,7 +747,7 @@ async function admDiagnose() {
       const res = t.ok ? '<span class="tag tg-ok">Đọc được</span>'
         : t.excluded ? '<span class="tag tg-gray">Đã tắt</span>'
         : '<span class="tag tg-gray" title="' + esc(t.reason) + '">Bỏ qua</span> <span class="muted">' + esc(t.reason) + '</span>';
-      h += '<tr>' + td('Đọc', chk) + td('Tab', esc(t.name)) + td('Số dòng', t.rows, 'n') + td('Kết quả', res) + td('Đơn của team', t.matched, 'n') + '</tr>';
+      h += '<tr>' + td('Đọc', chk) + td('Tab', esc(t.name)) + td('Số dòng', t.rows == null ? '-' : t.rows, 'n') + td('Kết quả', res) + td('Đơn của team', t.matched, 'n') + '</tr>';
     });
     h += '</table><h3>Số đơn theo thành viên</h3><div>' + Object.keys(d.byMember).map(n => '<span class="chip' + (d.byMember[n] ? '' : ' p') + '">' + esc(n) + ': ' + d.byMember[n] + '</span>').join('') + '</div>';
     h += '<h3>Trạng thái trong sheet order (của team)</h3><div>' + Object.keys(d.status).map(k => '<span class="chip">' + esc(k) + ': ' + d.status[k] + '</span>').join('') + '</div>';
