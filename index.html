@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tổ 3 - Báo cáo công việc</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#1f2937;background:linear-gradient(180deg,#e0e7ff 0,#f3f5f9 260px) no-repeat,#f3f5f9}
+.wrap{max-width:880px;margin:20px auto;padding:0 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 18px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.top b{font-size:17px;display:block}.top span{font-size:13px;color:#6b7280}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:#374151;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border:0;cursor:pointer}
+.tabs button.on{background:#2563eb;color:#fff}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px rgba(31,41,55,.06);padding:22px;margin-bottom:16px}
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 12px}.sub{color:#6b7280;font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+textarea{min-height:84px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:16px 0 4px;cursor:pointer}.chk input{width:auto}
+.fetch{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.fetch small{color:#6b7280;font-size:12px}
+.item{padding:14px;margin:12px 0;border:1px solid #e5e7eb;border-radius:12px;background:#fafbff}
+.ihead{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ihead select{flex:1;font-weight:600}
+.pill{background:#e0e7ff;color:#3730a3;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clab{font-size:13px;font-weight:700;margin-bottom:6px}.clab.ok{color:#166534}.clab.warn{color:#92400e}
+.ta-e{border-color:#bbf7d0}.ta-p{border-color:#fde68a}
+.qrow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.qrow span{font-size:13px;color:#4b5563;font-weight:600}
+.qrow input{width:90px;font-weight:700;text-align:center}.qrow input.bad{border-color:#dc2626;background:#fef2f2}
+.wm{color:#b91c1c;font-size:12px;margin-top:4px;font-weight:600}
+.noterow{margin-top:10px}
+.ghost{background:#eef2ff;color:#3730a3}.del{background:#fee2e2;color:#991b1b;padding:9px 12px}
+.sumbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:12px 14px;background:#eef2ff;border-radius:10px;font-size:14px}
+.sumbar b{font-size:18px;color:#3730a3}.sumbar .g b{color:#166534}.sumbar .a b{color:#92400e}
+.primary{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;width:100%;margin-top:16px;padding:13px;font-size:16px}
+.primary:disabled{opacity:.6;cursor:wait}
+.msg{padding:12px;border-radius:8px;margin-top:14px;display:none;font-size:14px}
+.okm{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}.info{background:#e0f2fe;color:#075985}
+.hide{display:none!important}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar button{background:#fff;border:1px solid #d1d5db;padding:8px 12px;font-size:13px;color:#374151}
+.bar button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.bar input{width:auto;padding:8px 10px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi div{border-radius:12px;padding:14px 16px;background:#f8fafc;border:1px solid #e5e7eb}
+.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:12px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.kpi .k1 b{color:#3730a3}.kpi .k2 b{color:#166534}.kpi .k3 b{color:#92400e}.kpi .k4 b{color:#1d4ed8}
+.alert{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}.good{background:#dcfce7;color:#166534}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#f9fafb;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:10px;border-bottom:1px solid #e5e7eb}
+td{padding:11px 10px;border-bottom:1px solid #eef0f3;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.m{cursor:pointer}tr.m:hover td{background:#f8fafc}tr.sumrow td{background:#eef2ff;font-weight:700;border-bottom:0}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600}.t-ok{background:#dcfce7;color:#166534}.t-no{background:#fef3c7;color:#92400e}
+.meter{height:8px;background:#eef0f3;border-radius:99px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+.detail td{background:#fafbff;padding:12px 16px}.dg{margin-bottom:10px}.dg b{font-size:13px}
+.chip{display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;border-radius:6px;font-size:12px;background:#dcfce7;color:#166534;font-family:ui-monospace,Menlo,monospace}
+.chip.p{background:#fef3c7;color:#92400e}.chip.f{background:#e5e7eb;color:#6b7280;text-decoration:line-through}
+.empty{color:#9ca3af;font-size:14px;padding:8px 0}.scroll{overflow-x:auto}
+@media(max-width:640px){.grid2,.cols{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.wrap{padding:0 10px 30px}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo">T3</div><div><b id="team">Báo cáo</b><span>Báo cáo công việc hằng ngày</span></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Báo cáo</button><button id="t2" onclick="tab(2)">Tổng hợp</button></div></div>
+
+<div class="card narrow" id="p1">
+<h1>Báo cáo công việc cuối ngày</h1>
+<div class="sub">Chọn tên và ngày, bấm "Lấy đơn từ sheet order" để điền sẵn, rồi kiểm tra và gửi.</div>
+<div class="grid2">
+  <div><label style="margin-top:0">Ngày</label><input type="date" id="day"></div>
+  <div><label style="margin-top:0">Tên</label><select id="name"><option value="">-- Chọn tên --</option></select></div>
+</div>
+<div class="fetch"><button type="button" class="ghost" id="fetchBtn" onclick="fetchOrders()">Lấy đơn từ sheet order</button>
+  <small>Điền sẵn game, mã đơn (STT) và trạng thái. Bạn vẫn sửa được trước khi gửi.</small></div>
+<div id="fmsg" class="msg"></div>
+<label class="chk"><input type="checkbox" id="zero" onchange="toggleZero()"> Hôm nay tôi không có đơn nào</label>
+
+<div id="work"><div id="rows"></div>
+  <button type="button" class="ghost" onclick="addRow()">+ Thêm game</button></div>
+<div id="zerobox" class="hide"><label>Lý do không có đơn</label>
+  <textarea id="reason" placeholder="VD: Chờ asset từ khách, nghỉ phép, ..."></textarea></div>
+
+<div class="sumbar" id="sumbar">
+  <div>Tổng: <b id="tot">0</b> đơn</div><div class="g">Đã xuất: <b id="te">0</b></div><div class="a">Chưa xuất: <b id="tp">0</b></div>
+</div>
+<button class="primary" id="send" onclick="send()">Gửi báo cáo</button>
+<div id="msg" class="msg"></div>
+</div>
+
+<div class="hide" id="p2"><div class="card">
+  <div class="bar">
+    <button id="q0" onclick="quick(0)">Hôm nay</button><button id="q1" onclick="quick(1)">Hôm qua</button>
+    <button id="q2" onclick="quick(2)">7 ngày</button><button id="q3" onclick="quick(3)">Tháng này</button>
+    <button onclick="loadSummary(true)">Làm mới</button><span id="upd" style="font-size:12px;color:#9ca3af"></span>
+    <span style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#6b7280">Từ
+      <input type="date" id="from" onchange="loadSummary(true)"> đến <input type="date" id="to" onchange="loadSummary(true)"></span>
+  </div>
+  <div id="sum"><div class="empty">Đang tải...</div></div>
+</div></div>
+</div>
+<script>
+let CONF, MEM = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const shift = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const API_URL = 'https://script.google.com/macros/s/AKfycby3sRf8q5k6rJCgymXBq3SfQNIoV1DIjz4Oy2vNlIUnyTS_qwwyj-rjmLujgswzpvreIQ/exec';
+async function api(fn, a) {
+  const r = fn === 'submit'
+    ? await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: fn, args: a }) })
+    : await fetch(API_URL + '?' + new URLSearchParams({ action: fn, args: JSON.stringify(a) }));
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j.result;
+}
+const run = (fn, ...a) => (typeof google !== 'undefined' && google.script && google.script.run)
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
+  : api(fn, a);
+const show = (el, m, kind) => { el.style.display = 'block'; el.className = 'msg ' + kind; el.textContent = m; };
+const parse = s => s.split(/[\n\r,;]+/).map(x => x.trim()).filter(Boolean);
+
+async function init() {
+  $('day').value = iso(new Date());
+  try {
+    CONF = await run('getConfig');
+  } catch (e) {
+    $('p1').innerHTML = '<h1>Không tải được báo cáo</h1><div class="msg err" style="display:block">' + esc(e.message || e) +
+      '</div><div class="sub" style="margin-top:12px">Nếu lỗi nhắc đến quyền (Authorization), tổ trưởng cần mở trình soạn thảo script, chạy hàm getConfig và cấp quyền một lần.</div>';
+    return;
+  }
+  $('team').textContent = CONF.team;
+  Object.keys(CONF.members).forEach(n => $('name').add(new Option(n, n)));
+  const saved = localStorage.getItem('t3name');
+  if (saved && CONF.members[saved]) $('name').value = saved;
+  $('name').onchange = () => { localStorage.setItem('t3name', $('name').value); loadGames(); };
+  addRow();
+  loadGames();
+  setInterval(() => { if (!$('p2').classList.contains('hide') && !document.hidden) loadSummary(true, 0, true); }, 15000);
+}
+function refreshGames() {
+  document.querySelectorAll('#rows .g').forEach(s => {
+    const v = s.value; s.innerHTML = opts();
+    if (v) { if (![...s.options].some(o => o.value === v)) s.add(new Option(v, v)); s.value = v; }
+  });
+}
+async function loadGames() {
+  const n = $('name').value;
+  refreshGames();
+  if (!n) return;
+  try { CONF.members[n] = await run('getMemberGames', n); refreshGames(); } catch (e) { /* giữ danh sách cơ bản */ }
+}
+function tab(n) {
+  $('p1').classList.toggle('hide', n !== 1); $('p2').classList.toggle('hide', n !== 2);
+  $('t1').className = n === 1 ? 'on' : ''; $('t2').className = n === 2 ? 'on' : '';
+  if (n === 2) { if (!$('from').value) quick(0); else loadSummary(true); }
+}
+function opts() {
+  const l = CONF.members[$('name').value] || [];
+  return '<option value="">-- Chọn game --</option>' + l.map(g => '<option>' + esc(g) + '</option>').join('');
+}
+function newBlock() {
+  const d = document.createElement('div'); d.className = 'item';
+  d.innerHTML =
+    '<div class="ihead"><select class="g">' + opts() + '</select><span class="pill">0 đơn</span>' +
+    '<button type="button" class="del" onclick="delItem(this)">X</button></div>' +
+    '<div class="cols">' +
+      '<div><div class="clab ok">Đã xuất</div>' +
+      '<div class="qrow"><span>Số lượng</span><input class="q-e" type="number" min="0" value="0" inputmode="numeric" oninput="manual(this)"></div>' +
+      '<textarea class="ta-e" placeholder="Mã đơn đã xuất, mỗi dòng 1 mã" oninput="count()"></textarea>' +
+      '<div class="wm w-e hide"></div></div>' +
+      '<div><div class="clab warn">Chưa xuất (đơn lỗi / chưa up)</div>' +
+      '<div class="qrow"><span>Số lượng</span><input class="q-p" type="number" min="0" value="0" inputmode="numeric" oninput="manual(this)"></div>' +
+      '<textarea class="ta-p" placeholder="Mã đơn lỗi hoặc chưa up, mỗi dòng 1 mã" oninput="count()"></textarea>' +
+      '<div class="wm w-p hide"></div></div>' +
+    '</div>' +
+    '<div class="noterow hide"><input class="nt" placeholder="Lý do chưa xuất (bắt buộc): đơn lỗi, chưa up..."></div>';
+  return d;
+}
+function addRow() { $('rows').appendChild(newBlock()); }
+function delItem(b) { b.closest('.item').remove(); count(); }
+function toggleZero() {
+  const z = $('zero').checked;
+  $('work').classList.toggle('hide', z); $('zerobox').classList.toggle('hide', !z); $('sumbar').classList.toggle('hide', z);
+}
+function manual(el) { el.dataset.m = '1'; count(); }
+function count() {
+  let te = 0, tp = 0;
+  document.querySelectorAll('#rows .item').forEach(it => {
+    const n = {};
+    ['e', 'p'].forEach(k => {
+      const c = parse(it.querySelector('.ta-' + k).value).length;
+      const q = it.querySelector('.q-' + k), w = it.querySelector('.w-' + k);
+      if (!q.dataset.m) q.value = c;
+      const qn = Math.max(0, parseInt(q.value, 10) || 0), bad = qn !== c;
+      w.textContent = bad ? 'Số lượng (' + qn + ') khác số mã đơn (' + c + ')' : '';
+      w.classList.toggle('hide', !bad); q.classList.toggle('bad', bad);
+      n[k] = qn;
+    });
+    it.querySelector('.pill').textContent = (n.e + n.p) + ' đơn';
+    it.querySelector('.noterow').classList.toggle('hide', n.p === 0);
+    te += n.e; tp += n.p;
+  });
+  $('te').textContent = te; $('tp').textContent = tp; $('tot').textContent = te + tp;
+}
+function hasInput() {
+  return [...document.querySelectorAll('#rows .item')].some(it =>
+    it.querySelector('.g').value || it.querySelector('.ta-e').value.trim() || it.querySelector('.ta-p').value.trim());
+}
+async function fetchOrders() {
+  const fm = $('fmsg');
+  if (!$('name').value) return show(fm, 'Vui lòng chọn tên trước.', 'err');
+  if (!$('day').value) return show(fm, 'Vui lòng chọn ngày trước.', 'err');
+  if (hasInput() && !confirm('Thay nội dung đã nhập bằng đơn lấy từ sheet order?')) return;
+  $('fetchBtn').disabled = true; show(fm, 'Đang lấy đơn từ sheet order...', 'info');
+  try {
+    const list = await run('getOrders', $('name').value, $('day').value);
+    if (!list.length) { show(fm, 'Không thấy đơn nào của ' + $('name').value + ' ngày ' + $('day').value + ' trong sheet order. Bạn có thể nhập tay.', 'err'); }
+    else {
+      const by = {};
+      list.forEach(o => { (by[o.game] = by[o.game] || { exp: [], pen: [], st: [] }); const g = by[o.game];
+        if (o.cls === 'done') g.exp.push(o.stt); else { g.pen.push(o.stt); const s = o.raw || 'Chưa cập nhật trạng thái'; if (g.st.indexOf(s) < 0) g.st.push(s); } });
+      $('rows').innerHTML = '';
+      Object.keys(by).forEach(game => {
+        const b = newBlock(), sel = b.querySelector('.g');
+        if (![...sel.options].some(o => o.value === game)) sel.add(new Option(game, game));
+        sel.value = game;
+        b.querySelector('.ta-e').value = by[game].exp.join('\n');
+        b.querySelector('.ta-p').value = by[game].pen.join('\n');
+        b.querySelector('.nt').value = by[game].st.join(', ');
+        $('rows').appendChild(b);
+      });
+      count();
+      const np = list.filter(o => o.cls !== 'done').length;
+      show(fm, 'Đã lấy ' + list.length + ' đơn (' + (list.length - np) + ' hoàn thành' + (np ? ', ' + np + ' chưa xong. Hãy kiểm tra ô ghi chú lý do' : '') + ').', 'okm');
+    }
+  } catch (e) { show(fm, 'Lỗi: ' + (e.message || e), 'err'); }
+  $('fetchBtn').disabled = false;
+}
+async function send() {
+  const items = [...document.querySelectorAll('#rows .item')].map(r => ({
+    game: r.querySelector('.g').value, exported: r.querySelector('.ta-e').value, pending: r.querySelector('.ta-p').value,
+    note: r.querySelector('.nt').value, expQty: r.querySelector('.q-e').value, penQty: r.querySelector('.q-p').value
+  }));
+  $('send').disabled = true;
+  try {
+    const j = await run('submit', { date: $('day').value, name: $('name').value, zero: $('zero').checked, items, reason: $('reason').value });
+    show($('msg'), j.message, j.ok ? 'okm' : 'err');
+    if (j.ok) {
+      $('from').value = $('to').value = $('day').value;
+      $('msg').innerHTML = esc(j.message) + ' <a href="#" onclick="tab(2);return false" style="font-weight:700;color:#166534">Xem tổng hợp</a>';
+      $('rows').innerHTML = ''; addRow(); $('reason').value = ''; $('zero').checked = false; toggleZero(); $('fmsg').style.display = 'none'; count();
+    }
+  } catch (e) { show($('msg'), 'Lỗi: ' + (e.message || e), 'err'); }
+  $('send').disabled = false;
+}
+
+function quick(k) {
+  const t = shift(0);
+  const r = [[t, t], [shift(-1), shift(-1)], [shift(-6), t], [t.slice(0, 8) + '01', t]][k];
+  $('from').value = r[0]; $('to').value = r[1];
+  loadSummary(false, k);
+}
+async function loadSummary(custom, k, silent) {
+  if (!silent) {
+    document.querySelectorAll('.bar button').forEach((b, i) => b.classList.toggle('on', !custom && i === k));
+    $('sum').innerHTML = '<div class="empty">Đang tải...</div>';
+  }
+  try {
+    renderSummary(await run('summary', $('from').value, $('to').value));
+    $('upd').textContent = 'Cập nhật ' + new Date().toLocaleTimeString('vi-VN');
+  } catch (e) { $('sum').innerHTML = '<div class="alert">Lỗi tải dữ liệu: ' + esc(e.message || e) + '</div>'; }
+}
+function chips(g) {
+  return g.exported.map(c => '<span class="chip">' + esc(c) + '</span>').join('') +
+    g.pending.map(p => '<span class="chip ' + (p.open ? 'p' : 'f') + '" title="' + (p.open ? 'Còn tồn' : 'Đã xuất lại') + '">' + esc(p.code) + '</span>').join('');
+}
+function renderSummary(s) {
+  MEM = s.members;
+  const k = s.kpi, single = s.from === s.to;
+  const max = Math.max(1, ...s.members.map(m => m.total)), gmax = Math.max(1, ...s.games.map(g => g.total));
+  let h = k.missing.length
+    ? '<div class="alert">' + (single ? 'Chưa báo cáo: ' : 'Không có báo cáo trong kỳ: ') + '<b>' + esc(k.missing.join(', ')) + '</b></div>'
+    : '<div class="alert good">Tất cả thành viên đã báo cáo.</div>';
+  h += '<div class="kpi"><div class="k1"><b>' + k.total + '</b><span>Tổng đơn</span></div><div class="k2"><b>' + k.exported + '</b><span>Đã xuất</span></div>' +
+    '<div class="k3"><b>' + k.pending + '</b><span>Chưa xuất</span></div><div class="k4"><b>' + k.reported + '/' + k.n + '</b><span>Đã báo cáo</span></div></div>';
+  h += '<h2 style="margin-top:0">Theo thành viên <span style="font-weight:400;color:#9ca3af;font-size:12px">(bấm vào dòng để xem mã đơn)</span></h2><div class="scroll"><table><tr><th>Thành viên</th><th>Báo cáo</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th style="width:20%">Tỷ trọng</th></tr>';
+  s.members.forEach((m, i) => {
+    h += '<tr class="m" onclick="toggleM(' + i + ')"><td><b>' + esc(m.name) + '</b></td><td>' +
+      (m.reported ? '<span class="tag t-ok">Đã báo cáo</span>' : '<span class="tag t-no">Chưa báo cáo</span>') +
+      '</td><td class="n"><b>' + m.total + '</b></td><td class="n">' + m.exported + '</td><td class="n">' + (m.pending ? '<b style="color:#92400e">' + m.pending + '</b>' : 0) +
+      '</td><td><div class="meter"><i style="width:' + Math.round(m.total / max * 100) + '%"></i></div></td></tr>' +
+      '<tr class="detail hide" id="d' + i + '"><td colspan="6">' + memberDetail(m) + '</td></tr>';
+  });
+  h += '<tr class="sumrow"><td colspan="2">Tổng team</td><td class="n">' + k.total + '</td><td class="n">' + k.exported + '</td><td class="n">' + k.pending + '</td><td></td></tr></table></div>';
+  h += '<h2>Theo game</h2>';
+  if (!s.games.length) h += '<div class="empty">Chưa có đơn trong kỳ này.</div>';
+  else {
+    h += '<div class="scroll"><table><tr><th>Game</th><th class="n">Tổng</th><th class="n">Đã xuất</th><th class="n">Chưa xuất</th><th style="width:28%">Tỷ trọng</th></tr>';
+    s.games.forEach(g => { h += '<tr><td><b>' + esc(g.game) + '</b></td><td class="n"><b>' + g.total + '</b></td><td class="n">' + g.exported + '</td><td class="n">' + (g.pending ? '<b style="color:#92400e">' + g.pending + '</b>' : 0) + '</td><td><div class="meter"><i style="width:' + Math.round(g.total / gmax * 100) + '%"></i></div></td></tr>'; });
+    h += '</table></div>';
+  }
+  h += '<h2>Đơn còn tồn cần xử lý (' + s.open.length + ')</h2>';
+  if (!s.open.length) h += '<div class="alert good">Không có đơn nào đang tồn.</div>';
+  else {
+    h += '<div class="scroll"><table><tr><th>Mã đơn</th><th>Game</th><th>Người làm</th><th>Ngày báo</th><th>Ghi chú</th></tr>';
+    s.open.forEach(o => { h += '<tr><td><span class="chip p">' + esc(o.code) + '</span></td><td>' + esc(o.game) + '</td><td>' + esc(o.name) + '</td><td>' + esc(o.day) + '</td><td>' + esc(o.note) + '</td></tr>'; });
+    h += '</table></div>';
+  }
+  $('sum').innerHTML = h;
+}
+function memberDetail(m) {
+  let h = '';
+  m.games.forEach(g => {
+    h += '<div class="dg"><b>' + esc(g.game) + '</b> (' + (g.exported.length + g.pending.length) + ' đơn)<br>' + chips(g) +
+      (g.notes.length ? '<div style="font-size:12px;color:#92400e;margin-top:2px">Ghi chú: ' + esc(g.notes.join('; ')) + '</div>' : '') + '</div>';
+  });
+  if (m.reasons.length) h += '<div style="font-size:13px;color:#6b7280">Lý do không có đơn: ' + esc(m.reasons.join('; ')) + '</div>';
+  return h || '<span class="empty">Không có đơn trong kỳ này.</span>';
+}
+function toggleM(i) { $('d' + i).classList.toggle('hide'); }
+init();
+</script></body></html>
